@@ -9,7 +9,23 @@ The formula will look for the following files in the bucket:
 * PwmConfiguration.xml
 * PwmConfiguration.xml.sha1
 
+## Pillar
+Set the keys under `pwm:lookup`. See `pillar.example` for the format and example values.
+
+* `config_bucket`
+* `environment_name`
+* `pwm_email`
+* `ses_servers_and_ports`
+* `ses_akid`
+* `ses_secret_key`
+* `enable_ost_integration`
+* `ost_url`
+* `ost_api_key`
+
 ## Available States
+### pwm
+Apply all of the states below (`pwm/init.sls` includes them)
+
 ### pwm.iptables
 Setup iptables firewall rules
 
