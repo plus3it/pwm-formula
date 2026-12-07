@@ -45,12 +45,6 @@ start_tomcat_service:
     - enable: True
     - reload: True
 
-restart_tomcat_service:
-  service.running:
-    - name: tomcat
-    - enable: True
-    - reload: True
-
 append_to_pwm.conf:
   file.append:
     - name: /etc/httpd/conf.d/pwm.conf
