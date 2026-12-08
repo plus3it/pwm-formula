@@ -2,9 +2,6 @@
 {% set smtp_version = salt['cmd.run']('rpm --qf \'%{version}\' -q postfix') %}
 {% set awsreg = salt['cmd.shell']('curl -s http://169.254.169.254/latest/dynamic/instance-identity/document/ | jq .region | sed -e \'s/"//g\'') %}
 {% set networks = ['127.0.0.0/8'] %}
-{% for ip in ip_addresses %}
-  networks.append( salt['cmd.run']('ip route show | awk \'/'${IP}\'/{print $1}\''))
-{% endfor %}
 
 queue_directory = /var/spool/postfix
 command_directory = /usr/sbin
